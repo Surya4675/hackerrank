@@ -1,0 +1,29 @@
+//Given a five digit integer, print the sum of its digits.
+
+
+#include <stdio.h>
+
+int main(void) {
+    int n;
+
+    if (scanf("%d", &n) != 1) {
+        fprintf(stderr, "Invalid input.\n");
+        return 1;
+    }
+
+    if (n < 10000 || n > 99999) {
+        fprintf(stderr, "Input must be a five-digit number (10000-99999).\n");
+        return 1;
+    }
+
+    int sum = 0;
+    int temp = n;
+
+    while (temp > 0) {
+        sum += temp % 10;
+        temp /= 10;
+    }
+
+    printf("%d\n", sum);
+    return 0;
+}
